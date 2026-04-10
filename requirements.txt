@@ -1,0 +1,33 @@
+# Core
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+pydantic>=2.5.0
+sqlalchemy>=2.0.23
+psycopg2-binary>=2.9.9
+redis>=5.0.1
+meilisearch>=0.28.4
+click>=8.1.7
+
+# Crawlers
+feedparser>=6.0.11
+httpx>=0.25.2
+sec-edgar-api>=1.1.0
+praw>=7.7.1
+tweepy>=4.14.0
+yfinance>=0.2.36
+fredapi>=0.5.2
+
+# Processors
+apscheduler>=3.10.4
+transformers>=4.36.0
+torch>=2.1.0
+vaderSentiment>=3.3.2
+spacy>=3.7.2
+
+# API
+fastapi>=0.105.0
+uvicorn>=0.24.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
