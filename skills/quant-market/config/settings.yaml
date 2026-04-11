@@ -1,0 +1,65 @@
+# market-news/config/settings.yaml
+
+# ── Database ─────────────────────────────────────────────
+database:
+  path: "data/db/market_news.db"   # relative to project root
+
+# ── SEC EDGAR ────────────────────────────────────────────
+sec_edgar:
+  base_url: "https://efts.sec.gov/LATEST/search-index"
+  full_text_url: "https://efts.sec.gov/LATEST/search-index"
+  submissions_url: "https://data.sec.gov/submissions"
+  company_facts_url: "https://data.sec.gov/api/xbrl/companyfacts"
+  # SEC requires a descriptive User-Agent: name + email
+  user_agent: "MarketNews Bot contact@example.com"
+  # Form types to track
+  form_types:
+    - "8-K"       # Material events (earnings surprise, M&A, CEO change...)
+    - "10-K"      # Annual report
+    - "10-Q"      # Quarterly report
+    - "4"         # Insider trading
+    - "SC 13G"    # Large shareholder disclosure
+    - "SC 13D"    # Activist investor disclosure
+  # Rate limiting: SEC allows max 10 req/sec
+  rate_limit_per_second: 8
+  # How many days back on first run
+  initial_lookback_days: 30
+  # Retry settings
+  max_retries: 3
+  retry_delay_seconds: 5
+
+# ── NLP ──────────────────────────────────────────────────
+nlp:
+  # FinBERT: pretrained financial sentiment model
+  sentiment_model: "ProsusAI/finbert"
+  # Run on CPU by default; set to "cuda" if GPU available
+  device: "cpu"
+  # Max tokens per text chunk
+  max_length: 512
+  # Batch size for sentiment inference
+  batch_size: 16
+
+# ── Scheduler ────────────────────────────────────────────
+scheduler:
+  # SEC filings poll interval (minutes) during market hours
+  sec_poll_interval_minutes: 15
+  # Off-hours poll interval (minutes)
+  sec_poll_interval_off_hours_minutes: 60
+  # Market hours (Eastern Time)
+  market_open: "09:30"
+  market_close: "16:00"
+  timezone: "America/New_York"
+
+# ── API Server ───────────────────────────────────────────
+api:
+  host: "0.0.0.0"
+  port: 8000
+  # Default pagination
+  default_page_size: 50
+
+# ── Logging ──────────────────────────────────────────────
+logging:
+  level: "INFO"        # DEBUG | INFO | WARNING | ERROR
+  file: "logs/market_news.log"
+  max_bytes: 10485760  # 10 MB
+  backup_count: 5
